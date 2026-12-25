@@ -187,18 +187,3 @@ Protected endpoints need an `Authorization: Bearer <token>` header.
 
 Socket.IO clients connect with `auth: { token, role }`, where `role` is `user` or `captain`. The events are `ride:join`, `captain:location` and `user:location`.
 
-## Troubleshooting
-
-- **CORS error:** `CLIENT_URL` must exactly match the address in the browser, including the port. If port 5173 is busy, Vite picks another one.
-- **Requests go to `/undefined/...`:** `frontend/.env` is missing `VITE_API_URL`. Restart Vite after changing it.
-- **`MongoDB connection failed`:** check `DB_URL`, and on Atlas check that your IP address is allowed.
-
-## Current limitations
-
-- Edit Profile does not save changes yet.
-- The wallet balance is stored only in the browser, and only cash is available as a payment method.
-- Safety Center, Notifications, Help and Settings open a Coming Soon page.
-
-## Secrets
-
-`.env` files are ignored by Git. Commit only the `.env.example` templates, and never put real values in them.
