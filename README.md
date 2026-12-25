@@ -2,16 +2,6 @@
 
 A full-stack ride-booking app. Passengers search for a route, compare fares and book a ride. Captains accept rides, verify the passenger's OTP and share their live location.
 
-## Screenshots
-
-| Home | Route on the live map |
-|---|---|
-| ![NovaRide home page](docs/screenshots/home.jpg) | ![Pickup and destination with the driving route drawn on the map](docs/screenshots/route.jpg) |
-
-| Login | Captain dashboard |
-|---|---|
-| ![Login page for passengers and captains](docs/screenshots/login.jpg) | ![Captain dashboard with the Go Online button](docs/screenshots/captain-dashboard.jpg) |
-
 ## What it solves
 
 Booking a local ride often means haggling over the fare and guessing when the driver will arrive. NovaRide puts the whole trip in one place:
@@ -68,7 +58,7 @@ NovaRide/
 │   │   ├── utils
 │   │   ├── assets
 │   │   └── App.jsx
-│   └── .env.example
+│   └── package.json
 │
 ├── backend/
 │   ├── src
@@ -81,12 +71,8 @@ NovaRide/
 │   │   ├── config
 │   │   └── app.js
 │   ├── server.js
-│   └── .env.example
+│   └── package.json
 │
-├── docs/
-│   └── screenshots
-│
-├── .env.example
 ├── .gitignore
 └── README.md
 ```
@@ -108,23 +94,7 @@ npm ci --prefix backend
 npm ci --prefix frontend
 ```
 
-Create the environment files:
-
-```bash
-# macOS, Linux or Git Bash
-cp backend/.env.example backend/.env
-cp frontend/.env.example frontend/.env
-```
-
-```powershell
-# Windows PowerShell
-Copy-Item backend/.env.example backend/.env
-Copy-Item frontend/.env.example frontend/.env
-```
-
-The root `.env.example` lists every variable for reference. The apps read only `backend/.env` and `frontend/.env`.
-
-Then fill in the values.
+Create `backend/.env` and `frontend/.env`, then add these values. Never commit either file.
 
 **`backend/.env`**
 
@@ -187,18 +157,3 @@ Protected endpoints need an `Authorization: Bearer <token>` header.
 
 Socket.IO clients connect with `auth: { token, role }`, where `role` is `user` or `captain`. The events are `ride:join`, `captain:location` and `user:location`.
 
-## Troubleshooting
-
-- **CORS error:** `CLIENT_URL` must exactly match the address in the browser, including the port. If port 5173 is busy, Vite picks another one.
-- **Requests go to `/undefined/...`:** `frontend/.env` is missing `VITE_API_URL`. Restart Vite after changing it.
-- **`MongoDB connection failed`:** check `DB_URL`, and on Atlas check that your IP address is allowed.
-
-## Current limitations
-
-- Edit Profile does not save changes yet.
-- The wallet balance is stored only in the browser, and only cash is available as a payment method.
-- Safety Center, Notifications, Help and Settings open a Coming Soon page.
-
-## Secrets
-
-`.env` files are ignored by Git. Commit only the `.env.example` templates, and never put real values in them.
