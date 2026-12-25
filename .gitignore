@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+*.local
+
+# Environment secrets (only the .env.example templates are committed)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Uploads
+uploads/
+
+# Logs
+logs/
+*.log
+
+# Caches and test output
+.cache/
+.vite/
+coverage/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
