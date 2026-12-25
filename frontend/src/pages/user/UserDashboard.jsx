@@ -1097,7 +1097,7 @@ if (
       {/* NovaRide logo */}
 
       <div className="absolute left-4 top-4 z-30">
-        <Logo className="w-20" />
+        <Logo className="" />
       </div>
 
 

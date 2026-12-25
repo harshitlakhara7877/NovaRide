@@ -2,15 +2,96 @@
 
 A full-stack ride-booking app. Passengers search for a route, compare fares and book a ride. Captains accept rides, verify the passenger's OTP and share their live location.
 
-## Structure
+## Screenshots
+
+| Home | Route on the live map |
+|---|---|
+| ![NovaRide home page](docs/screenshots/home.jpg) | ![Pickup and destination with the driving route drawn on the map](docs/screenshots/route.jpg) |
+
+| Login | Captain dashboard |
+|---|---|
+| ![Login page for passengers and captains](docs/screenshots/login.jpg) | ![Captain dashboard with the Go Online button](docs/screenshots/captain-dashboard.jpg) |
+
+## What it solves
+
+Booking a local ride often means haggling over the fare and guessing when the driver will arrive. NovaRide puts the whole trip in one place:
+
+- **Clear fares:** passengers see bike, auto and car prices before they book.
+- **Less waiting blind:** passengers can follow the captain's live location and ETA.
+- **Safer pickups:** a ride starts only after the captain enters the passenger's OTP.
+- **Simple work for captains:** they see ride requests that match their vehicle and move each ride from pickup to completion.
+
+## Tech stack
+
+| Area | Technology |
+|---|---|
+| Frontend | React 19, Vite, React Router, Tailwind CSS, GSAP, Lucide icons |
+| Maps | Mapbox GL and the Mapbox search and directions APIs |
+| Backend | Node.js, Express 5, express-validator |
+| Database | MongoDB with Mongoose |
+| Real time | Socket.IO |
+| Authentication | JWT, bcryptjs |
+
+## Authentication flow
+
+```text
+Signup/Login
+      │
+      ▼
+ Backend validates data
+      │
+      ▼
+ Password hashed using bcrypt
+      │
+      ▼
+ JWT Token generated
+      │
+      ▼
+ Token stored in browser
+      │
+      ▼
+ Protected routes accessible
+```
+
+At signup the password is hashed before it is saved. At login it is compared with the saved hash. Logging out blacklists the token.
+
+## Project structure
 
 ```text
 NovaRide/
-├── frontend/   React 19, Vite, Tailwind CSS, Mapbox, Socket.IO client
-└── backend/    Node.js, Express 5, MongoDB (Mongoose), JWT, Socket.IO
+├── frontend/
+│   ├── public
+│   ├── src
+│   │   ├── pages
+│   │   ├── components
+│   │   ├── services
+│   │   ├── utils
+│   │   ├── assets
+│   │   └── App.jsx
+│   └── .env.example
+│
+├── backend/
+│   ├── src
+│   │   ├── controllers
+│   │   ├── middleware
+│   │   ├── models
+│   │   ├── routes
+│   │   ├── services
+│   │   ├── socket
+│   │   ├── config
+│   │   └── app.js
+│   ├── server.js
+│   └── .env.example
+│
+├── docs/
+│   └── screenshots
+│
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
-Each folder has its own `package.json`. Install and run them separately.
+Each app has its own `package.json`. Install and run them separately.
 
 ## Requirements
 
@@ -40,6 +121,8 @@ cp frontend/.env.example frontend/.env
 Copy-Item backend/.env.example backend/.env
 Copy-Item frontend/.env.example frontend/.env
 ```
+
+The root `.env.example` lists every variable for reference. The apps read only `backend/.env` and `frontend/.env`.
 
 Then fill in the values.
 
@@ -109,6 +192,12 @@ Socket.IO clients connect with `auth: { token, role }`, where `role` is `user` o
 - **CORS error:** `CLIENT_URL` must exactly match the address in the browser, including the port. If port 5173 is busy, Vite picks another one.
 - **Requests go to `/undefined/...`:** `frontend/.env` is missing `VITE_API_URL`. Restart Vite after changing it.
 - **`MongoDB connection failed`:** check `DB_URL`, and on Atlas check that your IP address is allowed.
+
+## Current limitations
+
+- Edit Profile does not save changes yet.
+- The wallet balance is stored only in the browser, and only cash is available as a payment method.
+- Safety Center, Notifications, Help and Settings open a Coming Soon page.
 
 ## Secrets
 

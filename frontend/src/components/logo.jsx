@@ -1,6 +1,20 @@
-import logo from "../assets/icons/NovaRide.png"
-export default function Logo(){
+export default function Logo({ className = "" }) {
   return (
-    <img src={logo}  className="w-40 h-auto -ml-5 -mt-13" />
-  )
+    <div
+      className={`
+        inline-flex
+        items-center
+        rounded-full
+        bg-white
+        px-3
+        py-1.5
+        shadow-sm
+        ${className}
+      `}
+    >
+      <span className="text-xl font-bold italic tracking-tight text-black">
+        Nova<span className="text-rose-500">Ride</span>
+      </span>
+    </div>
+  );
 }

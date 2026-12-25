@@ -175,7 +175,7 @@ export default function Login() {
   return (
     <main className="flex min-h-screen justify-center bg-gradient-to-b from-rose-50 to-gray-100 px-4 py-6">
       <section className="w-full max-w-md">
-        <div className="-mt-5">
+        <div className="">
           <Logo />
         </div>
 
